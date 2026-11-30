@@ -1,0 +1,272 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: #17243a;
+    border-bottom: 2px solid #00d4ff;
+}
+
+header h1 {
+    color: #00d4ff;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #b9c5d6;
+    margin-top: 8px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.form-section,
+.preview-section {
+    background: #1c2a40;
+    padding: 25px;
+    border-radius: 15px;
+    width: 380px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #d8e3f0;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #40516b;
+    background: #101827;
+    color: white;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00d4ff;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #00bce0;
+    border: none;
+    border-radius: 8px;
+    color: #071421;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00e5ff;
+    transform: translateY(-2px);
+}
+
+.reset {
+    background: #ff5252;
+    color: white;
+    margin-top: 10px;
+}
+
+.id-card {
+    width: 330px;
+    min-height: 215px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #ffffff, #e1f4ff);
+    color: #10233e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #0005;
+    animation: appear 0.7s ease;
+}
+
+.card-header {
+    background: #103b69;
+    color: white;
+    padding: 14px 8px;
+    text-align: center;
+}
+
+.card-header h3 {
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.card-header p {
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.card-body {
+    display: flex;
+    align-items: center;
+    padding: 15px 12px;
+    gap: 12px;
+}
+
+.card-body img {
+    width: 95px;
+    height: 115px;
+    object-fit: cover;
+    border: 3px solid #103b69;
+    border-radius: 6px;
+}
+
+.details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.details h3 {
+    font-size: 14px;
+    color: #103b69;
+    margin-bottom: 9px;
+}
+
+.details p {
+    font-size: 10px;
+    margin: 6px 0;
+}
+
+.card-footer {
+    background: #103b69;
+    color: white;
+    padding: 9px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+}
+
+.back-card {
+    padding: 20px;
+    text-align: center;
+    min-height: 215px;
+}
+
+.back-heading {
+    font-weight: bold;
+    color: #103b69;
+    margin-bottom: 15px;
+}
+
+.back-card p {
+    font-size: 11px;
+    text-align: left;
+    margin: 10px 0;
+}
+
+.back-card img {
+    width: 100px;
+    height: 40px;
+    object-fit: contain;
+    margin-top: 10px;
+}
+
+.signature-text {
+    text-align: center !important;
+    font-size: 10px !important;
+}
+
+.back-bottom {
+    background: #103b69;
+    color: white;
+    padding: 8px;
+    margin: 15px -20px -20px;
+    font-size: 10px;
+}
+
+.print-btn {
+    background: #20c997;
+    color: #071421;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 20px 10px;
+    }
+
+    .form-section,
+    .preview-section {
+        width: 100%;
+    }
+
+    .id-card {
+        max-width: 100%;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header,
+    .form-section,
+    .preview-section h2,
+    .print-btn {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        padding: 0;
+    }
+
+    .preview-section {
+        width: 100%;
+        padding: 0;
+        background: white;
+        box-shadow: none;
+    }
+
+    .id-card {
+        margin: 20px auto;
+        box-shadow: none;
+        border: 1px solid #aaa;
+        page-break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

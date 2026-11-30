@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>STUDENT ID GENERATOR</h1>
+    <p>Create your professional student identity card</p>
+</header>
+
+<main class="container">
+
+    <section class="form-section">
+        <h2>Student Information</h2>
+
+        <form id="studentForm">
+            <label>Student Name</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+
+            <label>Roll Number</label>
+            <input type="text" id="roll" placeholder="Enter roll number" required>
+
+            <label>Course / Branch</label>
+            <input type="text" id="course" placeholder="Enter course" required>
+
+            <label>College Name</label>
+            <input type="text" id="college" placeholder="Enter college name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number">
+
+            <label>Valid Until</label>
+            <input type="date" id="valid">
+
+            <label>Student Photo</label>
+            <input type="file" id="photo" accept="image/*" required>
+
+            <label>Signature</label>
+            <input type="file" id="signature" accept="image/*">
+
+            <button type="submit">Generate ID Card</button>
+        </form>
+
+        <button class="reset" onclick="resetCard()">Reset Form</button>
+    </section>
+
+    <section class="preview-section">
+        <h2>ID Card Preview</h2>
+
+        <div class="id-card" id="frontCard">
+            <div class="card-header">
+                <h3 id="collegeName">YOUR COLLEGE</h3>
+                <p>STUDENT IDENTITY CARD</p>
+            </div>
+
+            <div class="card-body">
+                <img id="studentPhoto"
+                     src="https://placehold.co/120x140?text=PHOTO"
+                     alt="Student Photo">
+
+                <div class="details">
+                    <h3 id="studentName">Student Name</h3>
+                    <p><b>Roll No:</b> <span id="studentRoll">0000</span></p>
+                    <p><b>Course:</b> <span id="studentCourse">Course</span></p>
+                    <p><b>DOB:</b> <span id="studentDob">DD/MM/YYYY</span></p>
+                    <p><b>Phone:</b> <span id="studentPhone">0000000000</span></p>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <span>AUTHORIZED STUDENT</span>
+                <span id="validDate">Valid Until: --</span>
+            </div>
+        </div>
+
+        <div class="id-card back-card">
+            <div class="back-heading">IMPORTANT INFORMATION</div>
+            <p>This card belongs to the student named on the front.</p>
+            <p>• Carry this card while on campus.</p>
+            <p>• Do not transfer this card to anyone.</p>
+            <p>• If found, please return it to the college office.</p>
+
+            <img id="studentSignature"
+                 src="https://placehold.co/150x50?text=Signature"
+                 alt="Signature">
+
+            <p class="signature-text">Student Signature</p>
+            <div class="back-bottom">STUDENT ID CARD</div>
+        </div>
+
+        <button class="print-btn" onclick="printCard()">Print ID Card</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
